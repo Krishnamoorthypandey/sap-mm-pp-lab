@@ -1,0 +1,36 @@
+/* SAP's open-source font "72" (Apache 2.0), served from this site instead of a CDN. */
+@font-face {
+  font-family: '72';
+  font-weight: 400;
+  font-display: swap;
+  src: url('@sap-theming/theming-base-content/content/Base/baseLib/baseTheme/fonts/72-Regular-full.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: '72';
+  font-weight: 700;
+  font-display: swap;
+  src: url('@sap-theming/theming-base-content/content/Base/baseLib/baseTheme/fonts/72-Bold-full.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: '72-Bold';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('@sap-theming/theming-base-content/content/Base/baseLib/baseTheme/fonts/72-Bold-full.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: '72-Semibold';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('@sap-theming/theming-base-content/content/Base/baseLib/baseTheme/fonts/72-Semibold-full.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: '72-SemiboldDuplex';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('@sap-theming/theming-base-content/content/Base/baseLib/baseTheme/fonts/72-SemiboldDuplex-full.woff2')
+    format('woff2');
+}
