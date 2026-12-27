@@ -142,7 +142,7 @@ export function Launchpad() {
           <Tab key={t} text={t} selected={i === page} />
         ))}
       </TabContainer>
-      <div className="pages">
+      <div className="pages" data-page={page}>
         {([['Overview', kpis], ...groups] as [string, TileData[]][]).map(([name, tiles]) => (
           <section key={name}>
             <h2>{name}</h2>

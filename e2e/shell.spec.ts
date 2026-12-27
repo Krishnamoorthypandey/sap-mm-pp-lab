@@ -20,6 +20,7 @@ for (const [name, part] of [
     await lab.act('exit');
     for (let i = 0; i < 4; i++) {
       await lab.selectTab('.spaces', i);
+      await expect(page.locator('.pages')).toHaveAttribute('data-page', String(i));
       for (const t of await page
         .locator('.tile')
         .evaluateAll((l) => l.map((x) => x.getAttribute('data-tile') ?? '')))

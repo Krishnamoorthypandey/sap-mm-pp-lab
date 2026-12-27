@@ -17,10 +17,20 @@ export class Lab {
   async tx(code: string): Promise<void> {
     const input = this.page.locator('#tcode-search input');
     const shell = this.page.locator('ui5-shellbar');
-    if (!(await shell.evaluate((el) => (el as HTMLElement & { showSearchField: boolean }).showSearchField)))
-      await shell.locator('.ui5-shellbar-search-toggle').click();
+    // On wide screens the shell opens the search by itself shortly after loading.
+    await expect(async () => {
+      if (!(await input.isVisible())) {
+        await this.page.waitForTimeout(150);
+        if (!(await input.isVisible()))
+          await shell.locator('.ui5-shellbar-search-toggle').click({ timeout: 1_000 });
+      }
+      await expect(input).toBeVisible({ timeout: 700 });
+    }).toPass({ timeout: 10_000 });
     await input.fill(code);
+    // Reopening the current transaction also starts a new screen: wait until the old one is gone.
+    await this.page.evaluate(() => document.querySelector('.tx-body')?.setAttribute('data-old', ''));
     await input.press('Enter');
+    await expect(this.page.locator('.tx-body[data-old]')).toHaveCount(0);
     await expect(this.page.locator('.tcode')).toHaveText(code.replace(/^\/n/i, '').toUpperCase());
   }
   /** Shows the tasks of a lesson in the guide panel. */
