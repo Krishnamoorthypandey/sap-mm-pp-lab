@@ -11,6 +11,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "e2e": "playwright test",
+    "screenshots": "SCREENSHOTS=1 playwright test screenshots",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write ."
   },

@@ -7,6 +7,7 @@ import {
   SuggestionItem,
   Tag,
   type InputDomRef,
+  type ShellBarDomRef,
 } from '@ui5/webcomponents-react';
 import { isPhone } from '@ui5/webcomponents-base/dist/Device.js';
 import { useRef, useState, type ReactNode } from 'react';
@@ -36,13 +37,18 @@ export function Shell({ children }: { children: ReactNode }) {
   const [search, setSearch] = useState('');
   const [menu, setMenu] = useState<HTMLElement | undefined>();
   const input = useRef<InputDomRef>(null);
+  const bar = useRef<ShellBarDomRef>(null);
   const submit = (text: string): void => {
-    if (text.trim() && runSearch(text)) setSearch('');
+    if (!text.trim() || !runSearch(text)) return;
+    setSearch('');
+    // On phones the open search covers the logo and the menu.
+    if (isPhone() && bar.current) bar.current.showSearchField = false;
   };
   return (
     <div className="app">
       <ShellBar
-        logo={<img src="./favicon.svg" alt="Home" />}
+        ref={bar}
+        logo={<img className="logo" src="./favicon.svg" alt="Home" />}
         primaryTitle="MM·PP Practice Lab"
         secondaryTitle="S/4HANA-style training"
         showNotifications

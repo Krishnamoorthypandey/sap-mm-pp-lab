@@ -23,6 +23,14 @@ export class Lab {
     await input.press('Enter');
     await expect(this.page.locator('.tcode')).toHaveText(code.replace(/^\/n/i, '').toUpperCase());
   }
+  /** Shows the tasks of a lesson in the guide panel. */
+  async lesson(no: number): Promise<void> {
+    await this.page.locator('.guide ui5-select').click();
+    await this.page
+      .locator('.guide ui5-option')
+      .nth(no - 1)
+      .click();
+  }
   private control(field: string, nth = 0) {
     return this.page.locator(`.tx-body [data-f="${field}"]:visible`).nth(nth);
   }
@@ -61,10 +69,14 @@ export class Lab {
     const tab = box.locator('ui5-tab').nth(index);
     const strip = box.locator('[role="tab"]').nth(index);
     const list = box.locator('ui5-responsive-popover[open]');
+    // The strip sorts its tabs into visible and "More" after the first paint.
+    const more = box.locator('.ui5-tc__overflow--end');
+    await expect(box.locator('[role="tab"]:visible').first()).toBeVisible();
+    await expect(strip.or(more).filter({ visible: true }).first()).toBeVisible();
     if (await strip.isVisible()) await strip.click();
     else {
       const text = (await tab.getAttribute('text')) ?? '';
-      await box.locator('.ui5-tc__overflow--end').click();
+      await more.click();
       await list.locator('ui5-li-custom').filter({ hasText: text }).first().click();
       await expect(list).toHaveCount(0);
     }

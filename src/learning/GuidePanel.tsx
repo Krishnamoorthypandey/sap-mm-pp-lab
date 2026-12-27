@@ -24,7 +24,13 @@ export function TaskList({ lesson }: { lesson: Lesson }) {
             <div>
               <span className="task-text">{t.text}</span>
               <span className="hint">{t.hint}</span>
-              <Button design="Transparent" onClick={() => openTx(t.tcode, t.params)}>
+              <Button
+                design="Transparent"
+                onClick={() => {
+                  setLesson(lesson.no);
+                  openTx(t.tcode, t.params);
+                }}
+              >
                 {`Open ${t.tcode}`}
               </Button>
             </div>
